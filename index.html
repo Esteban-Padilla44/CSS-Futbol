@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Penalti</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                background: mediumseagreen;
+            }
+
+            .padre {
+                width: 100%;
+                height: 100vh;
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                justify-content: center;
+            }
+
+            .campo {
+                width: 100%;
+                height: 100vh;
+                position: absolute;
+                top: 0;
+            }
+
+            .circulo-central {
+                width: 200px;
+                height: 200px;
+                border: 3px solid white;
+                border-radius: 50%;
+                position: absolute;
+                bottom: -100px;
+                left: 50%;
+                transform: translateX(-50%);
+                opacity: 0.4;
+            }
+
+            .punto-penal {
+                width: 10px;
+                height: 10px;
+                background: white;
+                border-radius: 50%;
+                position: absolute;
+                bottom: 120px;
+                left: 50%;
+                transform: translateX(-50%);
+                opacity: 0.6;
+            }
+
+            .arco {
+                position: absolute;
+                top: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .travesano {
+                width: 300px;
+                height: 10px;
+                background: white;
+                border-radius: 4px;
+            }
+
+            .postes {
+                width: 300px;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .poste {
+                width: 10px;
+                height: 160px;
+                background: white;
+                border-radius: 4px;
+            }
+
+            .portero {
+                position: absolute;
+                top: 130px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                animation: Portero 2.4s ease-in-out infinite;
+            }
+
+            .cabeza-portero {
+                width: 28px;
+                height: 28px;
+                background: bisque;
+                border-radius: 50%;
+            }
+
+            .cuerpo-portero {
+                width: 36px;
+                height: 44px;
+                background: yellow;
+                border-radius: 4px;
+            }
+
+            .piernas-portero {
+                width: 36px;
+                height: 20px;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .pierna {
+                width: 14px;
+                height: 20px;
+                background: black;
+                border-radius: 2px;
+            }
+
+            @keyframes Portero {
+                0% {
+                    transform: translateX(-50%);
+                }
+                40% {
+                    transform: translateX(-180%);
+                }
+                60% {
+                    transform: translateX(-180%);
+                }
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+
+            .balon {
+                position: absolute;
+                bottom: 110px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 36px;
+                height: 36px;
+                background: white;
+                border-radius: 50%;
+                border: 2px solid black;
+                animation: tirar 2.4s ease-in-out infinite;
+            }
+
+            @keyframes tirar {
+                0% {
+                    bottom: 110px;
+                    left: 50%;
+                    transform: translateX(-50%) scale(1);
+                    opacity: 1;
+                }
+                40% {
+                    bottom: 80%;
+                    left: 35%;
+                    transform: translateX(-50%) scale(0.3);
+                    opacity: 1;
+                }
+                55% {
+                    bottom: 80%;
+                    left: 35%;
+                    transform: translateX(-50%) scale(0.3);
+                    opacity: 0;
+                }
+                60% {
+                    bottom: 110px;
+                    left: 50%;
+                    transform: translateX(-50%) scale(1);
+                    opacity: 0;
+                }
+                70% {
+                    opacity: 1;
+                }
+                100% {
+                    bottom: 110px;
+                    left: 50%;
+                    transform: translateX(-50%) scale(1);
+                    opacity: 1;
+                }
+            }
+
+            .pasto {
+                width: 100%;
+                height: 100px;
+                background: green;
+                position: absolute;
+                bottom: 0;
+            }
+
+            .balon:hover {
+                animation-play-state: paused;
+                background: gold;
+                border-color: orange;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="padre">
+            <div class="campo">
+                <div class="circulo-central"></div>
+                <div class="punto-penal"></div>
+            </div>
+            <div class="arco">
+                <div class="travesano"></div>
+                <div class="postes">
+                    <div class="poste"></div>
+                    <div class="poste"></div>
+                </div>
+            </div>
+            <div class="portero">
+                <div class="cabeza-portero"></div>
+                <div class="cuerpo-portero"></div>
+                <div class="piernas-portero">
+                    <div class="pierna"></div>
+                    <div class="pierna"></div>
+                </div>
+            </div>
+            <div class="balon"></div>
+            <div class="pasto"></div>
+        </div>
+    </body>
+</html>
